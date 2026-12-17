@@ -56,6 +56,27 @@ button:disabled{opacity:.6;transform:none}
 .strip span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:.75rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .strip div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(255,90,0,.55))}
 .strip span{z-index:1}
+.logo{position:relative;flex:none;width:56px;height:56px}
+.logo .deco{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none;pointer-events:none}
+.xmas-art,.snow{display:none}
+.xmas-on .logo .deco,.xmas-on .xmas-art,.xmas-on .snow{display:block}
+.xmas-art{position:absolute;right:6px;bottom:0;height:135px;opacity:.95}
+.xmas-on .hero .in{padding-right:112px}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(circle,#fff 2px,transparent 3px),radial-gradient(circle,#fff 1.5px,transparent 2.5px);background-size:90px 90px,60px 60px;animation:snow 12s linear infinite}
+@keyframes snow{to{background-position:0 180px,30px 120px}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}}
+.notice{background:#fff1e2;border-radius:12px;padding:12px;margin-top:8px;font-size:.9rem}
+.notice b{display:block;font-size:1rem;margin-bottom:3px}
+.bonus{background:#fdeaea;border:1px dashed #c62828;border-radius:12px;padding:12px;margin-top:10px;font-size:.9rem;color:#7d1515}
+.bonus b{display:block;font-size:1rem;margin-bottom:3px}
+.plans{display:grid;gap:16px;margin:18px 0 12px}
+.plan{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:14px 12px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);font-size:.95rem;cursor:pointer}
+.plan:has(input:checked){border-color:var(--accent);background:#fff1e2}
+.plan input{width:auto;accent-color:var(--accent);margin:0}
+.plan .t{flex:1}.plan small{display:block;color:var(--mute);font-size:.75rem}
+.plan .p{text-align:right;font-weight:700}
+.plan .p s{color:var(--mute);font-weight:400;margin-right:6px}
+.ribbon{position:absolute;top:-10px;right:10px;background:#c62828;color:#fff;border-radius:99px;padding:1px 9px;font-size:.68rem;font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:.8rem;margin-top:8px}
 </style>
 </head>
@@ -63,8 +84,10 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;margin-top:8px}
 <main>
   <header class="hero">
     <img class="photo" alt="" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=70" onerror="this.style.display='none'">
+    <div class="snow"></div>
+    <svg class="xmas-art" viewBox="0 0 120 150" aria-hidden="true"><rect x="54" y="118" width="12" height="20" fill="#6d4022"/><path d="M60 22L95 72H25zM60 48L104 102H16zM60 74L112 128H8z" fill="#1b7a34"/><path d="M60 2l6 14 15 1-12 10 4 15-13-8-13 8 4-15L39 17l15-1z" fill="#ffd54a"/><g fill="#e53935"><circle cx="48" cy="64" r="5"/><circle cx="80" cy="96" r="5"/><circle cx="42" cy="117" r="5"/></g><g fill="#ffd54a"><circle cx="73" cy="62" r="4"/><circle cx="41" cy="93" r="4"/><circle cx="87" cy="120" r="4"/></g><rect x="6" y="125" width="30" height="24" rx="3" fill="#d32f2f"/><path d="M21 125v24M6 136h30" stroke="#fff" stroke-width="4"/><rect x="83" y="130" width="31" height="19" rx="3" fill="#fff"/><path d="M98 130v19M83 139h31" stroke="#d32f2f" stroke-width="4"/></svg>
     <div class="in">
-      <img class="badge-img" alt="" src="data:image/png;base64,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">
+      <div class="logo"><img class="badge-img" alt="" src="data:image/png;base64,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"><svg class="deco" viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(18 42 8)"><path d="M25 10C27-10 48-13 59 4C52 0 49 3 48 10Z" fill="#d32f2f"/><rect x="21" y="7" width="31" height="8" rx="4" fill="#fff" stroke="#eee"/><circle cx="60" cy="6" r="5.5" fill="#fff" stroke="#eee"/></g><g transform="translate(5 49)"><ellipse cx="-3" cy="0" rx="9" ry="4.5" fill="#1b7a34" transform="rotate(-25)"/><ellipse cx="10" cy="2" rx="9" ry="4.5" fill="#23913f" transform="rotate(20)"/><circle cx="3" cy="0" r="3.2" fill="#d32f2f"/><circle cx="7" cy="4" r="3" fill="#b71c1c"/></g><path d="M-6 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM60 40l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff3a0"/></svg></div>
       <div><h1>Apex Finance</h1><p>Secure monthly hosting payments in USDT</p></div>
     </div>
   </header>
@@ -81,9 +104,12 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;margin-top:8px}
       <div class="preview"><iframe class="pv" title="Apex Finance website preview" loading="lazy" tabindex="-1" referrerpolicy="no-referrer"></iframe></div>
       <a class="visit" target="_blank" rel="noopener">Open website ↗</a>
       <div class="row"><span>Website</span><b>apexfinanceio.vercel.app</b></div>
-      <div class="row"><span>Service</span><b>Hosting (1 month)</b></div>
+      <div class="notice"><b>Your beginner hosting has ended</b>You've been on our beginner price of 12.7 USDT/month. Standard hosting is now 19.7 USDT/month.</div>
+      <div class="bonus" id="bonus"><b>🎁 Christmas bonus, only available till 25th December</b>Pay for more months and get a lower rate. Choose the 1-year package and you keep your 12.7 USDT/month price.</div>
+      <div class="plans" id="plans"></div>
+      <div class="row"><span>Service</span><b id="svc"></b></div>
       <div class="row"><span>Due date</span><b id="due1"></b></div>
-      <div class="row"><span>Amount</span><b class="amount" id="amt1"></b></div>
+      <div class="row"><span>Total</span><b class="amount" id="amt1"></b></div>
       <button id="continueBtn">Continue to payment</button>
     </div>
   </section>
@@ -149,7 +175,14 @@ const CONFIG = {
     TRC20: "TSLfcHDDusJDApHnqBvdSQ5ZidZxUwid7Z",
     BEP20: "0x165dd9fF677B271696c6138563536b8203e1C669"
   },
-  AMOUNT: 12.756,                                      // USDT per month
+  REGULAR: 19.7,                                       // standard USDT per month
+  OFFER_ENDS: "2026-12-25T23:59:59+01:00",             // Christmas offer end, Nigeria time
+  PLANS: [                                             // rate = USDT per month
+    {months:1,  label:"1 month",  rate:19.7},
+    {months:3,  label:"3 months", rate:15.7},
+    {months:6,  label:"6 months", rate:14.7},
+    {months:12, label:"1 year",   rate:12.7}
+  ],
   DUE_DAY: 17,
   SITE: "apexfinanceio.vercel.app",
   WAIT_MINUTES: 30
@@ -171,11 +204,36 @@ function dueDate(){
   if(d<t) d=new Date(t.getFullYear(), t.getMonth()+1, CONFIG.DUE_DAY);
   return d;
 }
-const nextAfter = d => new Date(d.getFullYear(), d.getMonth()+1, CONFIG.DUE_DAY);
+const nextAfter = (d,n=1) => new Date(d.getFullYear(), d.getMonth()+n, CONFIG.DUE_DAY);
 
 const due = dueDate(); cycle = key(due);
-const amtText = CONFIG.AMOUNT+" USDT";
-["amt1","amt2","stAmt"].forEach(i=>$(i).textContent=amtText);
+const money = n => n.toFixed(2)+" USDT";
+const offerOn = () => Date.now() <= new Date(CONFIG.OFFER_ENDS).getTime();
+let plan = CONFIG.PLANS[0];
+const total = p => Math.round(p.rate*p.months*100)/100;
+function selectPlan(p){
+  plan=p;
+  ["amt1","amt2","stAmt"].forEach(i=>$(i).textContent=money(total(p)));
+  $("svc").textContent="Hosting ("+p.label+")";
+}
+function drawPlans(){
+  const on=offerOn();
+  document.body.classList.toggle("xmas-on",on);
+  $("bonus").classList.toggle("hidden",!on);
+  $("plans").innerHTML="";
+  if(!on) plan=CONFIG.PLANS[0];
+  (on?CONFIG.PLANS:[CONFIG.PLANS[0]]).forEach(p=>{
+    const l=document.createElement("label"), cut=p.rate<CONFIG.REGULAR;
+    l.className="plan";
+    l.innerHTML='<input type="radio" name="plan"><span class="t"><b>'+p.label+'</b><small>Pay '+money(total(p))+(cut?' · save '+money(CONFIG.REGULAR*p.months-total(p)):'')+'</small></span><span class="p">'+(cut?'<s>'+CONFIG.REGULAR+'</s>':'')+p.rate+' USDT/month</span>'+(cut?'<span class="ribbon">Ends 25 Dec</span>':'');
+    const i=l.querySelector("input"); i.checked=p===plan; i.onchange=()=>selectPlan(p);
+    $("plans").appendChild(l);
+  });
+  selectPlan(plan);
+}
+drawPlans();
+const saveMonths = (c,m) => { try{ localStorage.setItem("apex-months-"+c,m); }catch(e){} };
+const savedMonths = c => { try{ return +localStorage.getItem("apex-months-"+c)||0; }catch(e){ return 0; } };
 $("due1").textContent=fmt(due); $("stDue").textContent=fmt(due);
 const net = () => $("network").value;
 function showWallet(){
@@ -205,12 +263,14 @@ $("payForm").addEventListener("submit", async e=>{
   e.preventDefault(); $("err").textContent="";
   const name=$("name").value.trim(), email=$("email").value.trim();
   if(!name||!/^\S+@\S+\.\S+$/.test(email)) return $("err").textContent="Enter your name and a valid email.";
+  if(plan.months>1 && !offerOn()){ drawPlans(); show("summary"); return alert("The Christmas offer has ended. Please check the new total before you pay."); }
   const btn=$("submitBtn"); btn.disabled=true; btn.textContent="Submitting…";
   try{
     const r=await fetch(CONFIG.GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"submit",name,email,cycle,site:CONFIG.SITE,amount:CONFIG.AMOUNT,network:net(),wallet:CONFIG.WALLETS[net()],due:fmt(due)})});
+      body:JSON.stringify({action:"submit",name,email,cycle,site:CONFIG.SITE,amount:total(plan),months:plan.months,plan:plan.label,network:net(),wallet:CONFIG.WALLETS[net()],due:fmt(due)})});
     const d=await r.json();
     if(!d.ok) throw new Error(d.error||"Could not submit.");
+    saveMonths(cycle,plan.months);
     await load();
   }catch(err){ $("err").textContent=err.message; }
   btn.disabled=false; btn.textContent="I have paid";
@@ -221,12 +281,29 @@ async function load(){
     const r=await fetch(CONFIG.GAS_URL+"?action=current&cycle="+cycle);
     const d=await r.json();
     if(d.ok && d.found) return render(d);
+    if(d.ok){
+      // Is this month still covered by an earlier approved multi-month payment?
+      const past=await Promise.all(Array.from({length:11},(_,i)=>
+        fetch(CONFIG.GAS_URL+"?action=current&cycle="+key(nextAfter(due,-(i+1))))
+          .then(x=>x.json()).catch(()=>null)));
+      for(let i=0;i<past.length;i++){
+        const p=past[i], start=nextAfter(due,-(i+1));
+        if(p&&p.ok&&p.found&&p.status==="Approved"){
+          const m=+p.months||savedMonths(key(start));
+          if(m>i+1) return render(p,start);
+        }
+      }
+    }
   }catch(e){}
   show("summary");
 }
 
-function render(d){
+function render(d,start=due){
   show("status");
+  const months=+d.months||savedMonths(key(start))||1;
+  const p=CONFIG.PLANS.find(x=>x.months===months)||CONFIG.PLANS[0];
+  $("stAmt").textContent=money(+d.amount||total(p));
+  $("stDue").textContent=fmt(start);
   $("oid").textContent=d.id;
   const badge=$("badge"), retry=$("retryBtn");
   clearInterval(pollId); clearInterval(timerId);
@@ -236,7 +313,7 @@ function render(d){
     badge.className="badge b-ok"; badge.textContent="Approved";
     $("timerWrap").classList.add("hidden");
     $("msg").textContent="Your hosting is active. This page will ask for payment again before the next due date.";
-    $("nextRow").classList.remove("hidden"); $("nextDue").textContent=fmt(nextAfter(due));
+    $("nextRow").classList.remove("hidden"); $("nextDue").textContent=fmt(nextAfter(start,months));
   }else if(d.status==="Rejected"){
     $("stTitle").textContent="Payment not approved";
     badge.className="badge b-no"; badge.textContent="Not approved";
